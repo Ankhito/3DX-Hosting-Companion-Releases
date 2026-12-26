@@ -70,9 +70,9 @@ document.body.insertAdjacentHTML('afterbegin', `
 <button class="workspace-jump" type="button" data-jump="tools-heading">Tools ↓</button></div>
 <details id="center-tools" class="gradient-tools centering-tools">
   <summary>Center text with spaces</summary>
-  <p>Center against the browser preview, or use a line you’ve positioned in-game as the reference. The preview compensates for the offset while keeping the copied spaces.</p>
+  <p>Center against the preview width, or use a line you’ve positioned in-game as the reference. The preview shows the same leading spaces as the copied text.</p>
   <div class="actions">
-    <button id="center-tested-preset" type="button">Load tested preset (59 a’s, +23)</button>
+    <button id="center-tested-preset" type="button">Load 59-a preset</button>
     <button id="center-lines" type="button">Center lines</button>
     <button id="center-all" type="button">Center all</button>
     <button id="center-reference" type="button">Use current line as reference</button>

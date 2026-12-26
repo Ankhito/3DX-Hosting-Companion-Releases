@@ -191,8 +191,7 @@ function renderMarkup() {
     showMarkupError(parsed.error, parsed.index);
     return;
   }
-  const display = profilePreviewText(raw.value);
-  preview.replaceChildren(display === raw.value ? parsed.fragment : buildMarkup(display).fragment);
+  preview.replaceChildren(parsed.fragment);
   const hasText = Boolean(preview.textContent.trim());
   markup.value = hasText ? raw.value : '';
   copy.disabled = !hasText;
@@ -433,17 +432,6 @@ function centeredBio(source, center, offset, first, last) {
   return { lines, wideLines };
 }
 
-function profilePreviewText(source) {
-  if (workspace !== 'profile') return source;
-  const offset = Number(centerOffset.value);
-  if (!offset || !centerOffset.validity.valid) return source;
-  const center = centerReference ?? profileContentWidth / 2;
-  const lines = source.split('\n');
-  const withOffset = centeredBio(source, center, offset, 0, lines.length - 1).lines;
-  const withoutOffset = centeredBio(source, center, 0, 0, lines.length - 1).lines;
-  return lines.map((line, index) => line === withOffset[index] ? withoutOffset[index] : line).join('\n');
-}
-
 let centerReference = null;
 const referenceStatus = document.querySelector('#center-reference-status');
 const resetCenterReference = document.querySelector('#center-reset');
@@ -520,9 +508,9 @@ document.querySelector('#use-59-a').addEventListener('click', () => {
   loadTestedCenterReference('Using the tested 59 lowercase a’s from the rendered profile.');
 });
 function loadTestedCenterPreset() {
-  centerOffset.value = '23';
+  centerOffset.value = '0';
   saveCenterOffset();
-  loadTestedCenterReference('Loaded 59 lowercase a’s and a +23 space offset. Use Center all to apply.');
+  loadTestedCenterReference('Loaded the 59-a width with a zero offset. Use Center all to update existing lines.');
 }
 document.querySelector('#center-tested-preset').addEventListener('click', () => {
   loadTestedCenterPreset();
