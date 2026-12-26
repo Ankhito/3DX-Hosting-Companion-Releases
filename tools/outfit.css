@@ -1,0 +1,23 @@
+.outfit-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; padding: 28px 0 20px; }
+.outfit-heading h1 { font: 750 clamp(2.4rem, 6vw, 4.5rem)/1 system-ui,sans-serif; letter-spacing: -.065em; }
+.outfit-heading p { margin: 8px 0 0; }
+.outfit-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 16px; }
+.outfit-inspector { display: grid; gap: 16px; align-content: start; }
+.outfit-filters label { display: grid; gap: 4px; font-size: .82rem; }
+.outfit-search { flex: 1 1 170px; }
+.outfit-items, .outfit-slots { display: grid; gap: 7px; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); margin-top: 12px; }
+.outfit-items { max-height: 65vh; overflow-y: auto; padding: 2px 6px 6px 2px; }
+.outfit-item, .outfit-slot { display: grid; text-align: left; gap: 3px; align-content: start; overflow-wrap: anywhere; min-height: 62px; }
+.outfit-item { text-transform: capitalize; }
+.outfit-item small, .outfit-slot small, #outfit-count { color: var(--muted); font-size: .77rem; }
+.outfit-slot[data-drop-active] { border-color: var(--accent); background: #472f4e; }
+.outfit-zones-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 1fr)); gap: 8px; }
+.outfit-zone { display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; background: var(--control); border-radius: 7px; padding: 6px; font-size: .85rem; }
+.outfit-zone input { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .outfit-workspace { grid-template-columns: minmax(0,1fr); }
+  .outfit-items { max-height: 45vh; }
+}
+@media (max-width: 450px) {
+  .mode-switch { grid-template-columns: repeat(5,minmax(0,1fr)); }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151119">
+  <title>Outfit Lab | Ankh DX Tools</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="outfit.css">
+  <script defer src="outfit-catalog.js"></script>
+  <script defer src="outfit.js"></script>
+</head>
+<body>
+<main>
+  <header class="app-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">☥</span> Ankh DX Tools</a>
+    <nav class="actions mode-switch" aria-label="Tools">
+      <a href="index.html">Home</a><a href="profile.html">Profile</a><a href="gift.html">Gift</a>
+      <a href="gallery.html">Gallery</a><a href="outfit.html" aria-current="page">Outfit</a>
+    </nav>
+  </header>
+  <div class="outfit-heading">
+    <div>
+      <h1>Outfit Lab</h1>
+      <p>Plan outfits from the installed Match3D catalog. Outfit plans are JSON files for this tool.</p>
+    </div>
+    <div class="actions">
+      <button id="outfit-import" type="button">Import plan</button>
+      <input id="outfit-file" type="file" accept=".json,application/json" hidden>
+      <button id="outfit-export" class="primary" type="button">Export plan</button>
+    </div>
+  </div>
+  <div class="outfit-workspace">
+    <section class="panel outfit-catalog" aria-labelledby="outfit-catalog-heading">
+      <div class="panel-header"><h2 id="outfit-catalog-heading">Clothing catalog</h2><span id="outfit-count"></span></div>
+      <div class="actions outfit-filters">
+        <label>Avatar type <select id="outfit-body"></select></label>
+        <label>Category <select id="outfit-category"></select></label>
+        <label class="outfit-search">Search <input id="outfit-search" type="search" placeholder="Search by item or ID"></label>
+      </div>
+      <div id="outfit-items" class="outfit-items"></div>
+    </section>
+    <div class="outfit-inspector">
+      <section class="panel" aria-labelledby="outfit-slots-heading">
+        <h2 id="outfit-slots-heading">Outfit slots</h2>
+        <p>Drag clothing onto a slot, or select a slot and choose an item. Extra slots accept any category.</p>
+        <div id="outfit-slots" class="outfit-slots"></div>
+      </section>
+      <section class="panel" aria-labelledby="outfit-zones-heading">
+        <div class="panel-header"><h2 id="outfit-zones-heading">Material colours</h2><button id="outfit-remove" type="button" disabled>Remove item</button></div>
+        <div id="outfit-zones"></div>
+      </section>
+    </div>
+  </div>
+  <p id="outfit-status" role="status"></p>
+</main>
+</body>
+</html>
